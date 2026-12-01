@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feux d&#39;artifice d&#39;anniversaire</title>
+<meta name="claude:search" content="A retro pink phone-style birthday card: fireworks burst across the screen, then a personal message is typed out line by line. The screen shows a real-time clock, a soft crescent moon, drifting clouds and a small hand-drawn creature that sticks out its tongue and says Bleh. The replay button runs the animation again.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --phone:#d6aebb;   /* coque du téléphone */
+  --screen:#cfa4b3;  /* écran */
+  --ink:#3a2530;     /* texte */
+  --line:#8c5e6c;    /* traits discrets */
+  --moon:#fff6fa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; min-height:100dvh;
+  background:#0b0708; display:grid; place-items:center; padding:16px;
+}
+.phone{
+  position:relative; width:min(92vw,470px); aspect-ratio:1/1.04;
+  background:var(--phone); border-radius:26px;
+  box-shadow:0 0 0 2px #000, 0 0 46px rgba(255,190,215,.28);
+}
+.screen{
+  position:absolute; inset:10px; border-radius:18px; overflow:hidden;
+  background:var(--screen);
+}
+.scan{
+  position:absolute; inset:0; pointer-events:none; z-index:6;
+  background:repeating-linear-gradient(to bottom, rgba(255,255,255,.06) 0 1px, transparent 1px 3px);
+}
+.status{
+  position:absolute; top:3.5%; left:5%; right:5%; z-index:5;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'Silkscreen',ui-monospace,monospace; font-size:clamp(10px,2.8vw,13px); color:var(--ink);
+}
+.signal{display:flex; align-items:flex-end; gap:2px; height:14px}
+.signal i{display:block; width:3px; background:var(--ink)}
+.signal i:nth-child(1){height:4px}.signal i:nth-child(2){height:7px}
+.signal i:nth-child(3){height:10px}.signal i:nth-child(4){height:14px}
+.right{display:flex; align-items:center; gap:10px}
+.batt{display:flex; gap:2px; border:2px solid var(--ink); padding:2px; width:34px; height:14px}
+.batt i{flex:1; background:var(--ink)}
+#clock{font-weight:700; letter-spacing:.04em}
+
+/* Lune : plus grande, plus fine, un peu floue */
+.moon{
+  position:absolute; left:45%; top:5%; width:8%; height:auto; z-index:2;
+  filter:blur(1.2px); opacity:.95;
+}
+
+/* Nuages qui défilent lentement vers la gauche (boucle sans coupure) */
+.sky{
+  position:absolute; top:13%; left:0; right:0; height:12%; overflow:hidden; z-index:1; pointer-events:none;
+}
+.track{display:flex; width:200%; height:100%; animation:drift 70s linear infinite}
+.track svg{width:50%; height:100%; flex:none; fill:none; stroke:var(--ink); stroke-width:2; stroke-linejoin:round}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Cœur-nuage : flotte doucement à gauche */
+.charm{
+  position:absolute; left:22%; top:2.5%; width:9%; z-index:2;
+  animation:float 5s ease-in-out infinite;
+}
+.charm svg{width:100%; height:auto; fill:none; stroke:var(--ink); stroke-width:3; stroke-linejoin:round}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.heart{fill:var(--ink)!important; animation:beat 1.6s ease-in-out infinite; transform-origin:center; transform-box:fill-box}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* Petite créature dessinée à la main, en bas à droite */
+.buddy{
+  position:absolute; right:2%; bottom:12%; width:27%; z-index:2;
+  animation:wobble 2.6s ease-in-out infinite;
+  opacity:0; transition:opacity .6s ease;
+}
+.buddy.in{opacity:1}
+.buddy svg{width:100%; height:auto; fill:none; stroke:var(--ink); stroke-width:12; stroke-linecap:round; stroke-linejoin:round; overflow:visible}
+.buddy .eye{fill:var(--ink); stroke:none; transform-box:fill-box; transform-origin:center; animation:look 4s ease-in-out infinite}
+.buddy .spikes{transform-box:fill-box; transform-origin:50% 100%; animation:jiggle .5s ease-in-out infinite alternate}
+.buddy .tongue{transform-box:fill-box; transform-origin:50% 0; animation:tongue 2.6s ease-in-out infinite}
+.buddy .bleh{fill:var(--ink); stroke:none; transform-box:fill-box; transform-origin:center; animation:pop 3.2s ease-in-out infinite}
+@keyframes wobble{
+  0%,100%{transform:rotate(-3deg) translateY(0)}
+  50%{transform:rotate(3deg) translateY(-6px)}
+}
+@keyframes look{
+  0%,18%{transform:translate(0,0)}
+  24%,44%{transform:translate(-9px,0)}
+  50%,70%{transform:translate(9px,0)}
+  76%,100%{transform:translate(0,0)}
+}
+@keyframes jiggle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes tongue{
+  0%,100%{transform:scaleY(.55) translateX(0)}
+  30%{transform:scaleY(1.12) translateX(-7px)}
+  60%{transform:scaleY(.8) translateX(6px)}
+}
+@keyframes pop{
+  0%,14%{opacity:0; transform:rotate(-16deg) scale(.2)}
+  24%,72%{opacity:1; transform:rotate(-16deg) scale(1.08)}
+  82%,100%{opacity:0; transform:rotate(-16deg) scale(.6)}
+}
+
+#fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4}
+.stage{
+  position:absolute; left:8%; right:8%; top:32%; bottom:15%; z-index:3;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.75em;
+  text-align:center; color:var(--ink);
+  font-family:'Silkscreen',ui-monospace,monospace;
+}
+.line{margin:0; flex:none; min-height:1.5em; font-size:clamp(12px,3.4vw,17px); line-height:1.6; text-wrap:balance}
+.line.big{font-size:clamp(16px,4.8vw,24px); font-weight:700; line-height:1.5}
+.soft{
+  position:absolute; left:4%; right:4%; bottom:1.5%; height:8%; z-index:5;
+  display:flex; justify-content:flex-start; align-items:center;
+  border-top:2px solid var(--line);
+}
+.soft button{
+  background:none; border:0; padding:4px 6px; cursor:pointer;
+  font-family:'Silkscreen',ui-monospace,monospace; font-weight:700;
+  font-size:clamp(12px,3.4vw,16px); color:var(--ink);
+}
+.soft button:focus-visible{outline:2px dashed var(--ink); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="scan"></div>
+
+    <header class="status">
+      <div class="signal"><i></i><i></i><i></i><i></i></div>
+      <div class="right">
+        <div class="batt"><i></i><i></i><i></i><i></i></div>
+        <span id="clock" aria-label="Heure">--:--</span>
+      </div>
+    </header>
+
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <mask id="crescent-mask">
+          <rect width="24" height="24" fill="#fff"/>
+          <circle cx="14.5" cy="9.5" r="10.8" fill="#000"/>
+        </mask>
+      </defs>
+      <circle cx="12" cy="12" r="10" fill="var(--moon)" mask="url(#crescent-mask)"/>
+    </svg>
+
+    <div class="sky" aria-hidden="true">
+      <div class="track">
+        <svg viewBox="0 0 300 90" preserveAspectRatio="xMidYMid meet">
+          <path transform="translate(-4,0)" d="M20 70 q-10 0 -6-10 q4-8 14-6 q4-12 18-10 q12 2 12 12 q10-2 14 6 q2 8-6 8z"/>
+          <path transform="translate(-20,0)" d="M130 30 q-8 0 -4-8 q4-7 12-5 q4-10 16-8 q10 2 10 10 q8-2 11 5 q2 7-6 6z"/>
+          <path transform="translate(-16,0)" d="M220 62 q-9 0 -5-9 q4-7 13-5 q4-11 17-9 q11 2 11 11 q9-2 12 5 q2 7-6 7z"/>
+        </svg>
+        <svg viewBox="0 0 300 90" preserveAspectRatio="xMidYMid meet">
+          <path transform="translate(-4,0)" d="M20 70 q-10 0 -6-10 q4-8 14-6 q4-12 18-10 q12 2 12 12 q10-2 14 6 q2 8-6 8z"/>
+          <path transform="translate(-20,0)" d="M130 30 q-8 0 -4-8 q4-7 12-5 q4-10 16-8 q10 2 10 10 q8-2 11 5 q2 7-6 6z"/>
+          <path transform="translate(-16,0)" d="M220 62 q-9 0 -5-9 q4-7 13-5 q4-11 17-9 q11 2 11 11 q9-2 12 5 q2 7-6 7z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="charm" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d="M18 84 h60 a14 14 0 0 0 0-28 a18 18 0 0 0-34-4 a12 12 0 0 0-26 12 a10 10 0 0 0 0 20z"/>
+        <path class="heart" stroke-width="2" d="M48 62 C34 52,30 46,34 40 C38 34,45 37,48 42 C51 37,58 34,62 40 C66 46,62 52,48 62Z"/>
+      </svg>
+    </div>
+
+    <div class="buddy" aria-hidden="true">
+      <svg viewBox="40 40 600 660">
+        <g class="spikes">
+          <path d="M120 395 L66 345 M120 395 L100 292 M120 395 L150 290"/>
+          <path d="M420 292 L345 255 M420 292 L380 215 M420 292 L430 228"/>
+        </g>
+        <path d="M110 400 C150 330 260 300 420 292 C500 292 545 360 550 430 C555 480 580 530 612 585"/>
+        <path d="M110 400 C90 430 70 470 80 500 C110 560 170 600 205 612"/>
+        <path d="M205 480 L210 680"/>
+        <path d="M120 455 C200 478 310 470 408 422"/>
+        <g class="tongue">
+          <path d="M245 470 C240 510 255 555 300 560 C330 562 345 530 350 460"/>
+          <path d="M292 470 L305 525"/>
+        </g>
+        <g class="eyes">
+          <circle class="eye" cx="198" cy="405" r="22"/>
+          <circle class="eye" cx="326" cy="376" r="24"/>
+        </g>
+        <text class="bleh" x="425" y="170" font-family="Caveat, cursive" font-size="92">Bleh!</text>
+      </svg>
+    </div>
+
+    <main class="stage" id="stage" aria-live="polite"></main>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <nav class="soft">
+      <button id="replay" type="button">replay</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+/* ===== À PERSONNALISER ===== */
+const CONFIG = {
+  lignes: [
+    "Happy birthday, my love.",
+    "You make my life so much more beautiful.",
+    "Enjoy your morning,",
+    "I’ll take care of you the afternoon!"
+  ]
+};
+/* =========================== */
+
+const lines = CONFIG.lignes;
+const stage = document.getElementById('stage');
+const cv = document.getElementById('fx');
+const ctx = cv.getContext('2d');
+const clock = document.getElementById('clock');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#ffffff','#ffd1e1','#ffb0cb','#ffe29a','#f79fc0'];
+let W = 0, H = 0, dpr = 1, rockets = [], parts = [], run = 0;
+
+/* Heure en temps réel */
+function updateClock(){
+  const d = new Date();
+  clock.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function resize(){
+  const r = cv.getBoundingClientRect();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', resize);
+resize();
+
+function launch(big){
+  const x = rnd(W * .2, W * .8), ty = rnd(H * .12, H * .42);
+  rockets.push({ x, y: H, ty, vy: -(H - ty) / 36, big,
+    color: COLORS[(Math.random() * COLORS.length) | 0] });
+}
+
+function burst(x, y, big){
+  const n = big ? 110 : 55;
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, s = rnd(1, big ? 5.5 : 3.6);
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0,
+      max: rnd(45, 85),
+      color: Math.random() < .2 ? '#ffffff' : COLORS[(Math.random() * COLORS.length) | 0] });
+  }
+}
+
+function frame(){
+  ctx.clearRect(0, 0, W, H);
+  rockets = rockets.filter(r => {
+    r.y += r.vy;
+    ctx.strokeStyle = r.color; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(r.x, r.y + 10); ctx.lineTo(r.x, r.y); ctx.stroke();
+    if (r.y <= r.ty){ burst(r.x, r.y, r.big); return false; }
+    return true;
+  });
+  parts = parts.filter(p => {
+    p.life++; p.vx *= .97; p.vy = p.vy * .97 + .05; p.x += p.vx; p.y += p.vy;
+    const a = 1 - p.life / p.max;
+    if (a <= 0) return false;
+    ctx.globalAlpha = a; ctx.strokeStyle = p.color; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); ctx.lineTo(p.x, p.y); ctx.stroke();
+    return true;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+async function typeLine(el, text, my){
+  for (let i = 1; i <= text.length; i++){
+    if (my !== run) return;
+    el.textContent = text.slice(0, i);
+    await sleep(45);
+  }
+}
+
+async function show(my){
+  stage.innerHTML = '';
+  const shots = 7;
+  if (!reduced){
+    for (let i = 0; i < shots; i++){
+      if (my !== run) return;
+      launch(i === shots - 1);
+      await sleep(i === shots - 1 ? 1800 : 650);
+    }
+  }
+  await sleep(reduced ? 200 : 1200);
+  for (let k = 0; k < lines.length; k++){
+    if (my !== run) return;
+    const el = document.createElement('p');
+    el.className = 'line' + (k === 0 ? ' big' : '');
+    stage.appendChild(el);
+    await typeLine(el, lines[k], my);
+    await sleep(500);
+  }
+}
+
+document.getElementById('replay').addEventListener('click', () => {
+  const my = ++run; rockets = []; parts = []; scheduleBuddy(); show(my);
+});
+
+show(++run);
+/* Le petit personnage apparaît après 14,5 secondes */
+let buddyTimer = null;
+function scheduleBuddy(){
+  const b = document.querySelector('.buddy');
+  clearTimeout(buddyTimer);
+  b.classList.remove('in');
+  buddyTimer = setTimeout(() => b.classList.add('in'), 14500);
+}
+scheduleBuddy();
+</script>
+</body>
+</html>
